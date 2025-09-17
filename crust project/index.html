@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nature Conservation Initiative</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables */
+        :root {
+            --forest: #1F6F4A;
+            --teal: #2E8B86;
+            --beige: #F5EFE6;
+            --white: #FFFFFF;
+            --charcoal: #2B2B2B;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--charcoal);
+            line-height: 1.6;
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Merriweather', serif;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--forest);
+            position: relative;
+            display: inline-block;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--teal);
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+        }
+
+        a {
+            color: var(--teal);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--forest);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--forest);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--teal);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px var(--shadow);
+            color: var(--white);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--forest);
+            color: var(--forest);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--forest);
+            color: var(--white);
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px var(--shadow);
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            padding: 10px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--forest);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-item {
+            margin-left: 30px;
+        }
+
+        .nav-link {
+            color: var(--charcoal);
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--forest);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: var(--beige);
+            border-radius: 30px;
+            padding: 5px 15px;
+        }
+
+        .search-input {
+            border: none;
+            background: transparent;
+            outline: none;
+            padding: 8px 0;
+            width: 200px;
+            transition: var(--transition);
+        }
+
+        .search-btn {
+            color: var(--forest);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+        }
+
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: var(--white);
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 10px 30px var(--shadow);
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+            z-index: 1000;
+        }
+
+        .search-results.active {
+            display: block;
+        }
+
+        .search-result-item {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .search-result-item:hover {
+            background-color: var(--beige);
+        }
+
+        .search-result-item h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+            color: var(--forest);
+        }
+
+        .search-result-item p {
+            font-size: 0.9rem;
+            margin-bottom: 0;
+            color: #666;
+        }
+
+        .no-results {
+            padding: 15px;
+            text-align: center;
+            color: #666;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            background-color: var(--charcoal);
+            transition: var(--transition);
+        }
+
+        /* Hero Carousel - FIXED FOR MOBILE */
+        .hero {
+            padding-top: 120px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel {
+            position: relative;
+            height: auto; /* Changed from fixed height to auto */
+            min-height: 500px; /* Minimum height for larger screens */
+        }
+
+        .carousel-inner {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px var(--shadow);
+        }
+
+        .carousel-slide {
+            position: relative; /* Changed from absolute to relative */
+            width: 100%;
+            opacity: 0;
+            height: 0;
+            overflow: hidden;
+            transition: opacity 1s ease;
+            display: flex;
+            background-color: var(--beige);
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+            height: auto;
+            min-height: 500px; /* Minimum height for the active slide */
+        }
+
+        .slide-content {
+            display: flex;
+            flex-direction: column; /* Stack on mobile by default */
+            width: 100%;
+        }
+
+        .slide-text {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: var(--beige);
+            order: 2; /* Text comes after image on mobile */
+        }
+
+        .slide-text h1 {
+            color: var(--forest);
+            margin-bottom: 20px;
+            font-size: 2rem; /* Smaller font for mobile */
+        }
+
+        .slide-text p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .slide-image {
+            order: 1; /* Image comes first on mobile */
+            overflow: hidden;
+            height: 300px; /* Fixed height for image on mobile */
+        }
+
+        .slide-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 10s ease;
+        }
+
+        .carousel-slide.active .slide-image img {
+            transform: scale(1.1);
+        }
+
+        .carousel-controls {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            z-index: 100;
+        }
+
+        .carousel-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--white);
+            color: var(--forest);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 10px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px var(--shadow);
+            transition: var(--transition);
+        }
+
+        .carousel-btn:hover {
+            background-color: var(--forest);
+            color: var(--white);
+        }
+
+        .carousel-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            z-index: 100;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--white);
+            margin: 0 5px;
+            cursor: pointer;
+            opacity: 0.5;
+            transition: var(--transition);
+        }
+
+        .indicator.active {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px var(--shadow);
+            transform: rotate(-2deg);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Newsletter Section */
+        .newsletter-section {
+            background-color: var(--beige);
+        }
+
+        .newsletter-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .newsletter-text {
+            flex: 1;
+        }
+
+        .newsletter-image {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px var(--shadow);
+        }
+
+        .newsletter-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .newsletter-form {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            outline: none;
+        }
+
+        .newsletter-btn {
+            background-color: var(--forest);
+            color: var(--white);
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .newsletter-btn:hover {
+            background-color: var(--teal);
+        }
+
+        /* Documents Section */
+        .documents-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .documents-slider {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE and Edge */
+            padding: 20px 0;
+            gap: 30px;
+        }
+
+        .documents-slider::-webkit-scrollbar {
+            display: none; /* Chrome, Safari and Opera */
+        }
+
+        .document-card {
+            min-width: 300px;
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: var(--transition);
+        }
+
+        .document-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .document-content {
+            padding: 20px;
+        }
+
+        .document-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--forest);
+        }
+
+        .document-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: 777;
+        }
+
+        .document-description {
+            margin-bottom: 20px;
+        }
+
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            gap: 15px;
+        }
+
+        /* Strength Section */
+        .strength-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .strength-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: var(--transition);
+            padding: 30px;
+            text-align: center;
+        }
+
+        .strength-card:hover {
+            transform: translateY(-10px);
+            background-color: var(--beige);
+        }
+
+        .strength-icon {
+            font-size: 2.5rem;
+            color: var(--forest);
+            margin-bottom: 20px;
+        }
+
+        .strength-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--forest);
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .team-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .team-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 30px auto 20px;
+            border: 5px solid var(--beige);
+        }
+
+        .team-info {
+            padding: 0 20px 30px;
+        }
+
+        .team-name {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--forest);
+        }
+
+        .team-post {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .team-country {
+            color: #777;
+            font-style: italic;
+        }
+
+        .team-social {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            transition: var(--transition);
+        }
+
+        .team-card:hover .team-social {
+            bottom: 20px;
+        }
+
+        .social-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: var(--forest);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            background-color: var(--teal);
+            transform: translateY(-5px);
+        }
+
+        /* Testimonials Section */
+        .testimonials-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .testimonials-slider {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .testimonial-slide {
+            min-width: 100%;
+            display: flex;
+            align-items: center;
+            background-color: var(--beige);
+            border-radius: 15px;
+            overflow: hidden;
+            padding: 40px;
+        }
+
+        .testimonial-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .testimonial-image img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--white);
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .testimonial-content {
+            flex: 2;
+            padding: 0 40px;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .testimonial-text:before,
+        .testimonial-text:after {
+            content: '"';
+            font-size: 3rem;
+            color: var(--forest);
+            opacity: 0.3;
+            position: absolute;
+        }
+
+        .testimonial-text:before {
+            top: -20px;
+            left: -20px;
+        }
+
+        .testimonial-text:after {
+            bottom: -40px;
+            right: -20px;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--forest);
+        }
+
+        .testimonial-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            gap: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--charcoal);
+            color: var(--white);
+            padding: 80px 0 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-column h3 {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--teal);
+            padding-left: 5px;
+        }
+
+        .footer-countries {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .country-tag {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .country-tag:hover {
+            background-color: var(--forest);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .footer-social a {
+            color: var(--white);
+            background-color: rgba(255, 255, 255, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .footer-social a:hover {
+            background-color: var(--forest);
+            transform: translateY(-5px);
+        }
+
+        .footer-newsletter-form {
+            display: flex;
+            margin-top: 15px;
+        }
+
+        .footer-newsletter-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 30px 0 极 0 30px;
+            outline: none;
+        }
+
+        .footer-newsletter-btn {
+            background-color: var(--forest);
+            color: var(--white);
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .footer-newsletter-btn:hover {
+            background-color: var(--teal);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+        .powered-by {
+            margin-top: 10px;
+        }
+
+        /* Responsive Styles */
+        @media (min-width: 1024px) {
+            /* Desktop styles */
+            .slide-content {
+                flex-direction: row; /* Side by side on desktop */
+            }
+            
+            .slide-text {
+                order: 1; /* Text first on desktop */
+                flex: 1;
+            }
+            
+            .slide-image {
+                order: 2; /* Image second on desktop */
+                flex: 1;
+                height: auto; /* Reset height for desktop */
+            }
+            
+            .carousel-slide.active {
+                min-height: 500px; /* Taller slides for desktop */
+            }
+            
+            .slide-text h1 {
+                font-size: 2.5rem; /* Larger font for desktop */
+            }
+        }
+
+        @media (max-width: 1023px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .about-content, .newsletter-content {
+                flex-direction: column;
+            }
+            
+            .testimonial-slide {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .testimonial-content {
+                padding: 20px 0 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 0;
+            }
+            
+            .hamburger {
+                display: block;
+                z-index: 101;
+            }
+            
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active .bar:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+            
+            .hamburger.active .bar:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background-color: var(--white);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: var(--transition);
+                box-shadow: -5px 0 15px var(--shadow);
+                z-index: 100;
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .nav-item {
+                margin: 20px 0;
+            }
+            
+            .search-container {
+                margin-top: 20px;
+                width: 100%;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+            
+            .search-input {
+                width: 100%;
+            }
+            
+            .search-results {
+                width: 100%;
+            }
+            
+            .carousel {
+                min-height: 400px; /* Smaller min-height for mobile */
+            }
+            
+            .carousel-slide.active {
+                min-height: 400px; /* Smaller min-height for mobile */
+            }
+            
+            .slide-text {
+                padding: 20px; /* Less padding on mobile */
+            }
+            
+            .slide-text h1 {
+                font-size: 1.8rem; /* Smaller heading on mobile */
+            }
+            
+            .team-grid, .strength-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Reduced motion support */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">NatureConserve</a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="#team" class="nav-link">Our Team</a></li>
+                <li class="nav-item"><a href="#documents" class="nav-link">Documents</a></li>
+                <li class="nav-item"><a href="#strength" class="nav-link">Strength</a></li>
+                <li class="nav-item">
+                    <div class="search-container">
+                        <div class="search-box">
+                            <input type="text" class="search-input" placeholder="Search...">
+                            <button class="search-btn"><i class="fas fa-search"></i></button>
+                        </div>
+                        <div class="search-results">
+                            <!-- Search results will be populated here -->
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Carousel - FIXED FOR MOBILE -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="carousel">
+                <div class="carousel-inner">
+                    <!-- Slide 1 -->
+                    <div class="carousel-slide active">
+                        <div class="slide-content">
+                            <div class="slide-text">
+                                <h1>Protecting Our Natural Heritage</h1>
+                                <p>Join us in our mission to conserve biodiversity and protect endangered ecosystems for future generations.</p>
+                                <a href="#strength" class="btn">Our Initiatives</a>
+                            </div>
+                            <div class="slide-image">
+                                <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Forest conservation">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="carousel-slide">
+                        <div class="slide-content">
+                            <div class="slide-text">
+                                <h1>Community Engagement</h1>
+                                <p>Working with local communities to develop sustainable solutions that benefit both people and nature.</p>
+                                <a href="#about" class="btn">Learn More</a>
+                            </div>
+                            <div class="slide-image">
+                                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwa90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Community engagement">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="carousel-slide">
+                        <div class="slide-content">
+                            <div class="slide-text">
+                                <h1>Wildlife Protection</h1>
+                                <p>Implementing strategies to protect endangered species and their habitats from threats and poaching.</p>
+                                <a href="#documents" class="btn">Our Reports</a>
+                            </div>
+                            <div class="slide-image">
+                                <img src="https://images.unsplash.com/photo-1504870712357-65ea720d6078?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Wildlife protection">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 4 -->
+                    <div class="carousel-slide">
+                        <div class="slide-content">
+                            <div class="slide-text">
+                                <h1>Reforestation Efforts</h1>
+                                <p>Planting millions of trees to restore degraded landscapes and combat climate change.</p>
+                                <a href="#team" class="btn">Meet Our Team</a>
+                            </div>
+                            <div class="slide-image">
+                                <img src="https://images.unsplash.com/photo-1542606835-4b027b1dad2e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Reforestation efforts">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-controls">
+                    <div class="carousel-btn prev-btn">
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                    <div class="carousel-btn next-btn">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+                <div class="carousel-indicators">
+                    <div class="indicator active"></div>
+                    <div class="indicator"></div>
+                    <div class="indicator"></div>
+                    <div class="indicator"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>About Our Mission</h2>
+                <p>Learn about our vision for a sustainable future</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text fade-in">
+                    <p>NatureConserve is a non-profit organization dedicated to protecting and restoring natural ecosystems across East Africa. Founded in 2005, we work with local communities, governments, and international partners to implement conservation strategies that benefit both nature and people.</p>
+                    <p>Our mission is to conserve biodiversity, promote sustainable resource use, and mitigate the impacts of climate change through science-based approaches and community engagement.</p>
+                    <p>We believe that conservation is not just about protecting wildlife—it's about securing a sustainable future for all living beings. Through our work in Uganda, Kenya, and Nigeria, we've helped establish protected areas, restore degraded lands, and empower local communities as stewards of their natural heritage.</p>
+                    <a href="#" class="btn">Read More</a>
+                </div>
+                <div class="about-image fade-in">
+                    <img src="https://images.unsplash.com/photo-1587334274527-ba54f0b5a357?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Team discussing conservation strategies">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Stay Informed</h2>
+                <p>Subscribe to our newsletter for updates on our conservation efforts</p>
+            </div>
+            <div class="newsletter-content">
+                <div class="newsletter-text fade-in">
+                    <p>Our monthly newsletter brings you the latest news about our conservation projects, success stories from the field, upcoming events, and opportunities to get involved.</p>
+                    <p>By subscribing, you'll join a community of nature enthusiasts who are making a difference in protecting our planet's precious ecosystems.</p>
+                    <form class="newsletter-form">
+                        <input type="email" class="newsletter-input" placeholder="Your email address">
+                        <button type="submit" class="newsletter-btn">Subscribe</button>
+                    </form>
+                </div>
+                <div class="newsletter-image fade-in">
+                    <img src="https://images.unsplash.com/photo-1569163139394-de4e4f43e4e3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Newsletter image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Documents Section -->
+    <section class="documents" id="documents">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Resources & Documents</h2>
+                <p>Access our research reports and presentations</p>
+            </div>
+            <div class="documents-container">
+                <div class="documents-slider">
+                    <!-- Document 1 -->
+                    <div class="document-card fade-in">
+                        <div class="document-content">
+                            <h3 class="document-title">2023 Annual Report</h3>
+                            <div class="document-meta">
+                                <span>2.4 MB</span>
+                                <span>June 15, 2023</span>
+                            </div>
+                            <p class="document-description">Comprehensive overview of our conservation achievements, financial reports, and future plans.</p>
+                            <a href="#" class="btn btn-outline">Download PPTX</a>
+                        </div>
+                    </div>
+                    <!-- Document 2 -->
+                    <div class="document-card fade-in">
+                        <div class="document-content">
+                            <h3 class="document-title">Reforestation Strategy</h3>
+                            <div class="document-meta">
+                                <span>3.1 MB</span>
+                                <span>April 3, 2023</span>
+                            </div>
+                            <p class="document-description">Our approach to restoring degraded landscapes through community-led tree planting initiatives.</p>
+                            <a href="#" class="btn btn-outline">Download PPTX</a>
+                        </div>
+                    </div>
+                    <!-- Document 3 -->
+                    <div class="document-card fade-in">
+                        <div class="document-content">
+                            <h3 class="document-title">Wildlife Corridors</h3>
+                            <div class="document-meta">
+                                <span>4.2 MB</span>
+                                <span>February 28, 2023</span>
+                            </div>
+                            <p class="document-description">Research on establishing connectivity between protected areas for migratory species.</p>
+                            <a href="#" class="btn btn-outline">Download PPTX</a>
+                        </div>
+                    </div>
+                    <!-- Document 4 -->
+                    <div class="document-card fade-in">
+                        <div class="document-content">
+                            <h3 class="document-title">Community Engagement</h3>
+                            <div class="document-meta">
+                                <span>2.8 MB</span>
+                                <span>January 12, 2023</span>
+                            </div>
+                            <p class="document-description">Framework for working with local communities to develop sustainable conservation solutions.</p>
+                            <a href="#" class="btn btn-outline">Download PPTX</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-controls">
+                    <div class="carousel-btn prev-doc">
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                    <div class="carousel-btn next-doc">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strength Section -->
+    <section class="strength" id="strength">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Our Strengths</h2>
+                <p>Key areas where we make a difference</p>
+            </div>
+            <div class="strength-grid">
+                <!-- Strength 1 -->
+                <div class="strength-card fade-in">
+                    <div class="strength-icon">
+                        <i class="fas fa-tree"></i>
+                    </div>
+                    <h3 class="strength-title">Reforestation</h3>
+                    <p>Planting native tree species to restore degraded forests and create wildlife corridors.</p>
+                </div>
+                <!-- Strength 2 -->
+                <div class="strength-card fade-in">
+                    <div class="strength-icon">
+                        <i class="fas fa-paw"></i>
+                    </div>
+                    <h3 class="strength-title">Wildlife Protection</h3>
+                    <p>Monitoring and protecting endangered species through anti-poaching efforts and habitat conservation.</p>
+                </div>
+                <!-- Strength 3 -->
+                <div class="strength-card fade-in">
+                    <div class="strength-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="strength-title">Community Development</h3>
+                    <p>Empowering local communities through sustainable livelihood programs and education.</p>
+                </div>
+                <!-- Strength 4 -->
+                <div class="strength-card fade-in">
+                    <div class="strength-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3 class="strength-title">Research & Monitoring</h3>
+                    <p>Conducting scientific research to inform conservation strategies and measure impact.</p>
+                </div>
+                <!-- Strength 5 -->
+                <div class="strength-card fade-in">
+                    <div class="strength-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="strength-title">Environmental Education</h3>
+                    <p>Raising awareness and building capacity for conservation in schools and communities.</p>
+                </div>
+                <!-- Strength 6 -->
+                <div class="strength-card fade-in">
+                    <div class="strength-icon">
+                        <i class="fas fa-hand-holding-water"></i>
+                    </div>
+                    <h3 class="strength-title">Sustainable Agriculture</h3>
+                    <p>Promoting farming practices that increase yields while protecting natural resources.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team" id="team">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Our Team</h2>
+                <p>Meet the dedicated people behind our mission</p>
+            </div>
+            <div class="team-grid">
+                <!-- Team Member 1 -->
+                <div class="team-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Team member" class="team-image">
+                    <div class="team-info">
+                        <h3 class="team-name">David Okello</h3>
+                        <p class="team-post">Executive Director</p>
+                        <p class="team-country">Uganda</p>
+                    </div>
+                    <div class="team-social">
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <!-- Team Member 2 -->
+                <div class="team-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Team member" class="team-image">
+                    <div class="team-info">
+                        <h3 class="team-name">Grace Mwangi</h3>
+                        <p class="team-post">Programs Lead</p>
+                        <p class="team-country">Kenya</p>
+                    </div>
+                    <div class="team-social">
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <!-- Team Member 3 -->
+                <div class="team-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Team member" class="team-image">
+                    <div class="team-info">
+                        <h3 class="team-name">Chinedu Adebayo</h3>
+                        <p class="team-post">Research Lead</p>
+                        <p class="team-country">Nigeria</p>
+                    </div>
+                    <div class="team-social">
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <!-- Team Member 4 -->
+                <div class="team-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Team member" class="team-image">
+                    <div class="team-info">
+                        <h3 class="team-name">Sarah Nabwire</h3>
+                        <p class="team-post">Community Coordinator</p>
+                        <p class="team-country">Uganda</p>
+                    </div>
+                    <div class="team-social">
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Testimonials</h2>
+                <p>What people say about our work</p>
+            </div>
+            <div class="testimonials-container">
+                <div class="testimonials-slider">
+                    <!-- Testimonial 1 -->
+                    <div class="testimonial-slide">
+                        <div class="testimonial-image">
+                            <img src="testimonial/lindaa.jpg" alt="Testimonial author">
+                        </div>
+                        <div class="testimonial-content">
+                            <p class="testimonial-text">The Green Masterclass has been a transformative experience for me, reshaping my perspective on climate issues. I used to view these issues as separate problems—related to public health, energy, and more—but the program helped me understand them as interconnected challenges on a pathway to a sustainable future. 
+
+The sessions emphasized that climate action is not just an environmental concern; it is fundamentally a matter of justice and health. We learned about the disproportionate impact of climate change on vulnerable communities and the urgent need for action.
+
+We then explored tangible solutions, such as applying green building principles and harnessing the immense potential of renewable energy to power Africa's future. The journey culminated in our examination of essential systems that support these efforts: the circular economy, which reimagines our consumption and production patterns to eliminate waste; green computing, which highlights the need to optimize our digital footprints; and climate finance, which acts as a driving force to allocate crucial resources to those who need them most.
+
+I now feel empowered to engage in crucial discussions that bridge the gap between knowledge and action .</p>
+                            <p class="testimonial-author">Linda Oloo. oloolinda@yahoo.com</p>
+                        </div>
+                    </div>
+                    <!-- Testimonial 2 -->
+                    <div class="testimonial-slide">
+                        <div class="testimonial-image">
+                            <img src="https://images.unsplash.com/极-1489424731084-a5d8b219a5bb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Testimonial author">
+                        </div>
+                        <div class="testimonial-content">
+                            <p class="testimonial-text">The wildlife protection initiatives have made a significant impact in our region. We've seen a remarkable recovery in endangered species populations thanks to their anti-poaching efforts and habitat restoration work.</p>
+                            <p class="testimonial-author">— Dr. Amina Bello, Conservation Biologist</p>
+                        </div>
+                    </div>
+                    <!-- Testimonial 3 -->
+                    <div class="testimonial-slide">
+                        <div class="testimonial-image">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&极=crop&w=400&q=80" alt="Testimonial author">
+                        </div>
+                        <div class="testimonial-content">
+                            <p class="testimonial-text">Their community development programs have empowered women in our village to start sustainable businesses that don't harm the environment. We're now leaders in conservation and economic development.</p>
+                            <p class="testimonial-author">— Fatima Nkrumah, Women's Cooperative Leader</p>
+                        </div>
+                    </div>
+                    <!-- Testimonial 4 -->
+                    <div class="testimonial-slide">
+                        <div class="极timonial-image">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00极cc994a43e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Testimonial author">
+                        </div>
+                        <div class="testimonial-content">
+                            <p class="testimonial-text">As a teacher, I've witnessed the positive impact of their environmental education programs. Students are now passionate about conservation and are actively involved in tree planting and recycling initiatives.</p>
+                            <p class="testimonial-author">— Michael Tundu, School Principal</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-controls">
+                    <div class="carousel-btn prev-testimonial">
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                    <div class="carousel-btn next-testimonial">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Useful Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><极 href="#team">Our Team</a></li>
+                        <li><a href="#documents">Resources</a></li>
+                        <li><a href="#strength">Our Work</a></li>
+                        <li><a href="#">Get Involved</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Countries</h3>
+                    <div class="footer-countries">
+                        <span class="country-tag">Uganda</span>
+                        <span class="country-tag">Kenya</span>
+                        <span class="country-tag">Nigeria</span>
+                    </div>
+                    <h3>Follow Us</h3>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone"></i> +256 750 123 456</li>
+                        <li><i class="fas fa-envelope"></i> info@natureconserve.org</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Plot 123, Conservation Road<br>Kampala, Uganda</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <极>Subscribe to our newsletter to receive updates on our projects and impact.</p>
+                    <form class="footer-newsletter-form">
+                        <input type="email" class="footer-newsletter-input" placeholder="Your email address">
+                        <button type="submit" class="footer-newsletter-btn"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 NatureConserve. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+                <p class="powered-by">Powered by chazonTech</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Content Loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile Menu Toggle
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            hamburger.addEventListener('click', function() {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+            
+            // Close mobile menu when clicking on a nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                });
+            });
+            
+            // Hero Carousel
+            const slides = document.querySelectorAll('.carousel-slide');
+            const indicators = document.querySelectorAll('.indicator');
+            const prevBtn = document.querySelector('.prev-btn');
+            const nextBtn = document.querySelector('.next-btn');
+            let currentSlide = 0;
+            
+            function showSlide(index) {
+                // Hide all slides
+                slides.forEach(slide => slide.classList.remove('active'));
+                indicators.forEach(indicator => indicator.classList.remove('active'));
+                
+                // Show the selected slide
+                slides[index].classList.add('active');
+                indicators[index].classList.add('active');
+                currentSlide = index;
+            }
+            
+            // Next slide function
+            function nextSlide() {
+                let nextIndex = (currentSlide + 1) % slides.length;
+                showSlide(nextIndex);
+            }
+            
+            // Previous slide function
+            function prevSlide() {
+                let prevIndex = (currentSlide - 1 + slides.length) % slides.length;
+                showSlide(prevIndex);
+            }
+            
+            // Add event listeners to controls
+            nextBtn.addEventListener('click', nextSlide);
+            prevBtn.addEventListener('click', prevSlide);
+            
+            // Add event listeners to indicators
+            indicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', () => showSlide(index));
+            });
+            
+            // Auto advance slides
+            let slideInterval = setInterval(nextSlide, 5000);
+            
+            // Pause auto advance when hovering over carousel
+            const carousel = document.querySelector('.carousel');
+            carousel.addEventListener('mouseenter', () => clearInterval(slideInterval));
+            carousel.addEventListener('mouseleave', () => {
+                slideInterval = setInterval(nextSlide, 5000);
+            });
+            
+            // Document slider
+            const docSlider = document.querySelector('.documents-slider');
+            const prevDoc = document.querySelector('.prev-doc');
+            const nextDoc = document.querySelector('.next-doc');
+            
+            nextDoc.addEventListener('click', () => {
+                docSlider.scrollBy({ left: 330, behavior: 'smooth' });
+            });
+            
+            prevDoc.addEventListener('click', () => {
+                docSlider.scrollBy({ left: -330, behavior: 'smooth' });
+            });
+            
+            // Testimonial slider
+            const testimonialSlides = document.querySelectorAll('.testimonial-slide');
+            const testimonialSlider = document.querySelector('.testimonials-slider');
+            const prevTestimonial = document.querySelector('.prev-testimonial');
+            const nextTestimonial = document.querySelector('.next-testimonial');
+            let currentTestimonial = 0;
+            
+            function showTestimonial(index) {
+                testimonialSlider.style.transform = `translateX(-${index * 100}%)`;
+                currentTestimonial = index;
+            }
+            
+            nextTestimonial.addEventListener('click', () => {
+                let nextIndex = (currentTestimonial + 1) % testimonialSlides.length;
+                showTestimonial(nextIndex);
+            });
+            
+            prevTestimonial.addEventListener('click', () => {
+                let prevIndex = (currentTestimonial - 1 + testimonialSlides.length) % testimonialSlides.length;
+                showTestimonial(prevIndex);
+            });
+            
+            // Auto advance testimonials
+            let testimonialInterval = setInterval(() => {
+                let nextIndex = (currentTestimonial + 1) % testimonialSlides.length;
+                showTestimonial(nextIndex);
+            }, 6000);
+            
+            // Pause auto advance when hovering over testimonial slider
+            testimonialSlider.addEventListener('mouseenter', () => clearInterval(testimonialInterval));
+            testimonialSlider.addEventListener('mouseleave', () => {
+                testimonialInterval = setInterval(() => {
+                    let nextIndex = (currentTestimonial + 1) % testimonialSlides.length;
+                    showTestimonial(nextIndex);
+                }, 6000);
+            });
+            
+            // Navbar scroll effect
+            window.addEventListener('scroll', () => {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+            
+            // Fade-in animation on scroll
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            function checkFade() {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementBottom = element.getBoundingClientRect().bottom;
+                    const isVisible = (elementTop < window.innerHeight - 100) && (elementBottom > 0);
+                    
+                    if (isVisible) {
+                        element.classList.add('appear');
+                    }
+                });
+            }
+            
+            // Initial check
+            checkFade();
+            
+            // Check on scroll
+            window.addEventListener('scroll', checkFade);
+            
+            // Search functionality
+            const searchInput = document.querySelector('.search-input');
+            const searchResults = document.querySelector('.search-results');
+            const searchBtn = document.querySelector('.search-btn');
+            
+            // Sample search data - in a real application, this would be generated from your content
+            const searchData = [
+                {
+                    title: "Reforestation Program",
+                    content: "Our reforestation efforts across East Africa",
+                    category: "Programs",
+                    link: "#strength"
+                },
+                {
+                    title: "Wildlife Protection",
+                    content: "Initiatives to protect endangered species",
+                    category: "Programs",
+                    link: "#strength"
+                },
+                {
+                    title: "Annual Report 2023",
+                    content: "Download our latest annual report",
+                    category: "Documents",
+                    link: "#documents"
+                },
+                {
+                    title: "Community Engagement",
+                    content: "Working with local communities for sustainable solutions",
+                    category: "Approach",
+                    link: "#about"
+                },
+                {
+                    title: "David Okello",
+                    content: "Executive Director from Uganda",
+                    category: "Team",
+                    link: "#team"
+                },
+                {
+                    title: "Grace Mwangi",
+                    content: "Programs Lead from Kenya",
+                    category: "Team",
+                    link: "#team"
+                },
+                {
+                    title: "Climate Change Mitigation",
+                    content: "Our strategies to combat climate impacts",
+                    category: "Programs",
+                    link: "#strength"
+                },
+                {
+                    title: "Sustainable Agriculture",
+                    content: "Promoting eco-friendly farming practices",
+                    category: "Programs",
+                    link: "#strength"
+                }
+            ];
+            
+            // Perform search
+            function performSearch(query) {
+                if (!query.trim()) {
+                    searchResults.classList.remove('active');
+                    return;
+                }
+                
+                const results = searchData.filter(item => 
+                    item.title.toLowerCase().includes(query.toLowerCase()) || 
+                    item.content.toLowerCase().includes(query.toLowerCase()) ||
+                    item.category.toLowerCase().includes(query.toLowerCase())
+                );
+                
+                displayResults(results, query);
+            }
+            
+            // Display search results
+            function displayResults(results, query) {
+                searchResults.innerHTML = '';
+                
+                if (results.length === 0) {
+                    searchResults.innerHTML = '<div class="no-results">No results found for "' + query + '"</div>';
+                } else {
+                    results.forEach(result => {
+                        const resultItem = document.createElement('div');
+                        resultItem.classList.add('search-result-item');
+                        resultItem.innerHTML = `
+                            <h4>${result.title}</h4>
+                            <p>${result.content}</p>
+                            <span class="search-category">${result.category}</span>
+                        `;
+                        
+                        resultItem.addEventListener('click', () => {
+                            window.location.href = result.link;
+                            searchResults.classList.remove('active');
+                            searchInput.value = '';
+                        });
+                        
+                        searchResults.appendChild(resultItem);
+                    });
+                }
+                
+                searchResults.classList.add('active');
+            }
+            
+            // Event listeners for search
+            searchInput.addEventListener('input', (e) => {
+                performSearch(e.target.value);
+            });
+            
+            searchBtn.addEventListener('click', () => {
+                performSearch(searchInput.value);
+            });
+            
+            searchInput.addEventListener('focus', () => {
+                if (searchInput.value) {
+                    performSearch(searchInput.value);
+                }
+            });
+            
+            // Close search results when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('.search-container')) {
+                    searchResults.classList.remove('active');
+                }
+            });
+            
+            // Allow Enter key to search
+            searchInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    performSearch(searchInput.value);
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
